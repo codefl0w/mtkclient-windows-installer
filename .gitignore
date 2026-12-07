@@ -1,6 +1,7 @@
 /build.bat
 /build/
 /dist/
+/tests
 /mtkclient_installer.spec
 __pycache__/
 *.py[cod]

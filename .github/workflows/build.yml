@@ -35,25 +35,14 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           Write-Host "Starting PyInstaller build..."
-          # Ensure dist folder removed from previous runs
-          Remove-Item -Recurse -Force -ErrorAction SilentlyContinue dist, build, *.spec
-
-          # PyInstaller invocation:
-          # --onefile            -> single EXE
-          # --uac-admin          -> request admin elevation on start
-          # --hide-console hide-early -> hide console early
-          # -i res/icon.ico      -> icon file inside repo
-          # --add-data 'res;res' -> bundle res/ into exe (Windows uses ';' separator)
-          pyinstaller --onefile --uac-admin --hide-console hide-early -i 'res/icon.ico' --add-data 'res;res' --clean --name mtkclient_installer mtkclient_installer.py
+          python build.py
 
           if (-not (Test-Path -Path "dist\mtkclient_installer.exe")) {
             Write-Error "PyInstaller build failed: dist\mtkclient_installer.exe not created"
             exit 1
           }
 
-          New-Item -ItemType Directory -Force -Path dist | Out-Null
           Move-Item -Force -Path 'dist\mtkclient_installer.exe' -Destination "dist\$env:DIST_NAME"
-
           Write-Host "Built: dist\$env:DIST_NAME"
 
       - name: Create GitHub Release

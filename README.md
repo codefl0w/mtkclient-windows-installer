@@ -23,16 +23,19 @@ This is a GUI where you just click "Start Installation" and wait. If something g
 
 UsbDk may not properly work right after the installation. If MTKClient doesn't see your device after a successful installation, try rebooting your system. 
 
-If you face any installer-related errors, copy the debug log (or just get the .log file from &TEMP&) and create an issue here. Do NOT create an issue on the MTKClient repository.
+If you face any installer-related errors, copy the debug log (or grab the `.log` file from `%TEMP%`) and create an issue here. Do NOT create an issue on the MTKClient repository.
 
 # Build
 
-```bash
+```cmd
 # install requirements
 python -m pip install -r requirements.txt
 
-# build
-pyinstaller --noconsole --onefile --uac-admin --add-data 'res;res' -i res/icon.ico mtkclient_installer.py
+# recommended
+python build.py
+
+# or directly with PyInstaller
+pyinstaller --onefile --uac-admin --hide-console hide-early --add-data "res;res" -i res/icon.ico --name mtkclient_installer mtkclient_installer.py
 ```
 
 # Donations
