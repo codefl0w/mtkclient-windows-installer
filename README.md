@@ -1,6 +1,8 @@
 # MTKClient Windows Installer
 
-<img width="256" height="256" alt="logo_512" src="https://github.com/user-attachments/assets/c1cfa62d-f3d1-4527-a90e-253ea466d2fb" />
+<a href="https://github.com/codefl0w/mtkclient-windows-installer/releases/latest">
+  <img width="256" height="256" alt="logo_512" src="https://github.com/user-attachments/assets/c1cfa62d-f3d1-4527-a90e-253ea466d2fb" />
+</a>
 
 [![badge](https://codefl0w.xyz/gh-boards/out/codefl0w/badge/mtkclient-windows-installer/badge_downloads.svg)](https://github.com/codefl0w/mtkclient-windows-installer/releases/latest)
 ![badge](https://codefl0w.xyz/gh-boards/out/codefl0w/badge/mtkclient-windows-installer/badge_stars.svg)
